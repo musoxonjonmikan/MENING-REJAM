@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: vaelux-bot
+    env: node
+    buildCommand: npm install
+    startCommand: npm start
