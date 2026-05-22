@@ -1,8 +1,14 @@
-import "dotenv/config";
 import { bot } from "./bot.js";
 import { connectDB } from "./db.js";
 
-await connectDB();
+(async () => {
+  try {
+    await connectDB();
+    console.log("MongoDB connected");
 
-bot.launch();
-console.log("Bot running...");
+    bot.launch();
+    console.log("Bot running...");
+  } catch (err) {
+    console.error("FATAL ERROR:", err);
+  }
+})();
